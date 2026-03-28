@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mystery Easter Egg</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fdf6ec;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .scene {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 2.5rem 2rem 3rem; gap: 1.5rem;
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid #e8dcc8;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.07);
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .label {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #888;
+    }
+
+    .egg-wrap {
+      position: relative; width: 160px; height: 200px;
+      cursor: pointer; user-select: none;
+      transition: transform 0.1s;
+    }
+    .egg-wrap:hover .egg-body { filter: brightness(1.06); }
+    .egg-wrap:active { transform: scale(0.95); }
+    .egg-body { width: 100%; height: 100%; transition: filter 0.15s; }
+
+    .crack-overlay {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; opacity: 0; transition: opacity 0.3s;
+    }
+    .cracked .crack-overlay { opacity: 1; }
+
+    .shake { animation: shake 0.38s ease; }
+    @keyframes shake {
+      0%{transform:rotate(0)} 20%{transform:rotate(-9deg)} 40%{transform:rotate(9deg)}
+      60%{transform:rotate(-5deg)} 80%{transform:rotate(5deg)} 100%{transform:rotate(0)}
+    }
+
+    .hint { font-size: 13px; color: #aaa; }
+
+    .prize-card {
+      width: 100%; max-width: 300px;
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 16px;
+      padding: 1.5rem 1.5rem 1.25rem;
+      display: none; flex-direction: column; align-items: center; gap: 0.65rem;
+      animation: popIn 0.38s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    .prize-card.visible { display: flex; }
+    @keyframes popIn {
+      from{opacity:0;transform:scale(0.65)} to{opacity:1;transform:scale(1)}
+    }
+
+    .prize-svg-wrap { width: 90px; height: 90px; display:flex; align-items:center; justify-content:center; }
+    .prize-name { font-size: 17px; font-weight: 600; color: #222; text-align: center; }
+
+    .tier-badge {
+      font-size: 12px; font-weight: 600; padding: 3px 14px;
+      border-radius: 8px; letter-spacing: 0.06em;
+    }
+    .tier-f{background:#D3D1C7;color:#2C2C2A}
+    .tier-d{background:#9FE1CB;color:#085041}
+    .tier-c{background:#B5D4F4;color:#0C447C}
+    .tier-b{background:#FAC775;color:#633806}
+    .tier-a{background:#AFA9EC;color:#3C3489}
+    .tier-s{background:#F4C0D1;color:#72243E}
+
+    .drop-rate { font-size: 12px; color: #aaa; }
+
+    .try-again {
+      margin-top: 0.3rem; font-size: 13px; background: transparent;
+      border: 1px solid #ddd; border-radius: 8px;
+      padding: 6px 20px; color: #444; cursor: pointer; transition: background 0.15s;
+    }
+    .try-again:hover { background: #f5f5f5; }
+
+    .odds-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .odds-pill {
+      font-size: 11px; padding: 3px 10px; border-radius: 99px;
+      border: 1px solid #eee; color: #999;
+    }
+  </style>
+</head>
+<body>
+<div class="scene">
+  <span class="label">Mystery Easter Egg</span>
+
+  <div class="egg-wrap" id="eggWrap" onclick="crack()">
+    <svg class="egg-body" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+      <defs><clipPath id="eggClip"><ellipse cx="80" cy="110" rx="68" ry="88"/></clipPath></defs>
+      <ellipse cx="80" cy="110" rx="68" ry="88" fill="#F7E8C8" stroke="#D4B97A" stroke-width="1.5"/>
+      <rect x="12" y="82" width="136" height="28" fill="#AFA9EC" clip-path="url(#eggClip)" opacity="0.5"/>
+      <rect x="12" y="112" width="136" height="18" fill="#9FE1CB" clip-path="url(#eggClip)" opacity="0.45"/>
+      <rect x="12" y="132" width="136" height="14" fill="#FAC775" clip-path="url(#eggClip)" opacity="0.45"/>
+      <circle cx="48" cy="68" r="6" fill="#F4C0D1" clip-path="url(#eggClip)" opacity="0.85"/>
+      <circle cx="80" cy="56" r="5" fill="#B5D4F4" clip-path="url(#eggClip)" opacity="0.85"/>
+      <circle cx="112" cy="68" r="6" fill="#9FE1CB" clip-path="url(#eggClip)" opacity="0.85"/>
+      <circle cx="58" cy="158" r="5" fill="#AFA9EC" clip-path="url(#eggClip)" opacity="0.85"/>
+      <circle cx="102" cy="162" r="5" fill="#FAC775" clip-path="url(#eggClip)" opacity="0.85"/>
+      <ellipse cx="58" cy="72" rx="14" ry="9" fill="white" opacity="0.28" clip-path="url(#eggClip)"/>
+      <text x="80" y="122" text-anchor="middle" font-size="40" font-weight="500" fill="#8B7430" opacity="0.4" font-family="sans-serif">?</text>
+    </svg>
+    <svg class="crack-overlay" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+      <polyline points="80,28 71,72 92,93 66,134 80,162" fill="none" stroke="#7A5C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+      <polyline points="92,93 108,82 118,97" fill="none" stroke="#7A5C1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+      <polyline points="66,134 46,124 40,138" fill="none" stroke="#7A5C1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+    </svg>
+  </div>
+
+  <p class="hint">Tap the egg to reveal your prize!</p>
+
+  <div class="prize-card" id="prizeCard">
+    <div class="prize-svg-wrap" id="prizeImgWrap"></div>
+    <div class="prize-name" id="prizeName"></div>
+    <div class="tier-badge" id="tierBadge"></div>
+    <div class="drop-rate" id="dropRate"></div>
+    <button class="try-again" onclick="reset()">Try again</button>
+  </div>
+
+  <div class="odds-row">
+    <span class="odds-pill">F · 33%</span>
+    <span class="odds-pill">D · 25%</span>
+    <span class="odds-pill">C · 17%</span>
+    <span class="odds-pill">B · 14%</span>
+    <span class="odds-pill">A · 10%</span>
+    <span class="odds-pill">S · 1%</span>
+  </div>
+</div>
+
+<script>
+/* ── Audio Engine (Web Audio API — no external files needed) ── */
+const AC = new (window.AudioContext || window.webkitAudioContext)();
+
+function resumeAC() { if (AC.state === 'suspended') AC.resume(); }
+
+/* Crack SFX: sharp noise burst + low thud impact */
+function playCrack() {
+  const now = AC.currentTime;
+
+  // White noise burst (the crack itself)
+  const bufLen = AC.sampleRate * 0.18;
+  const buf = AC.createBuffer(1, bufLen, AC.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1);
+  const noise = AC.createBufferSource();
+  noise.buffer = buf;
+  const noiseFilter = AC.createBiquadFilter();
+  noiseFilter.type = 'bandpass';
+  noiseFilter.frequency.value = 1800;
+  noiseFilter.Q.value = 0.6;
+  const noiseGain = AC.createGain();
+  noiseGain.gain.setValueAtTime(0.55, now);
+  noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+  noise.connect(noiseFilter); noiseFilter.connect(noiseGain); noiseGain.connect(AC.destination);
+  noise.start(now); noise.stop(now + 0.18);
+
+  // Low thud
+  const osc = AC.createOscillator();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(160, now);
+  osc.frequency.exponentialRampToValueAtTime(40, now + 0.12);
+  const thudGain = AC.createGain();
+  thudGain.gain.setValueAtTime(0.7, now);
+  thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+  osc.connect(thudGain); thudGain.connect(AC.destination);
+  osc.start(now); osc.stop(now + 0.14);
+
+  // Second smaller crack tick
+  const buf2 = AC.createBuffer(1, AC.sampleRate * 0.05, AC.sampleRate);
+  const d2 = buf2.getChannelData(0);
+  for (let i = 0; i < d2.length; i++) d2[i] = (Math.random() * 2 - 1);
+  const noise2 = AC.createBufferSource();
+  noise2.buffer = buf2;
+  const g2 = AC.createGain();
+  g2.gain.setValueAtTime(0.3, now + 0.07);
+  g2.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+  noise2.connect(g2); g2.connect(AC.destination);
+  noise2.start(now + 0.07); noise2.stop(now + 0.12);
+}
+
+/* Reveal SFX: unique sound per tier */
+function playReveal(tier) {
+  const now = AC.currentTime;
+
+  if (tier === 'tier-s') {
+    // S tier: triumphant ascending fanfare + shimmer
+    [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((freq, i) => {
+      const o = AC.createOscillator(); o.type = 'triangle'; o.frequency.value = freq;
+      const g = AC.createGain(); const t = now + i * 0.1;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.35, t + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.38);
+    });
+    [2093, 2637].forEach((freq, i) => {
+      const o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = freq;
+      const g = AC.createGain(); const t = now + 0.45 + i * 0.09;
+      g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.32);
+    });
+
+  } else if (tier === 'tier-a') {
+    // A tier: bright rising 3-note chime
+    [659.25, 880, 1108.73].forEach((freq, i) => {
+      const o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = freq;
+      const g = AC.createGain(); const t = now + i * 0.11;
+      g.gain.setValueAtTime(0.3, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.42);
+    });
+
+  } else if (tier === 'tier-b') {
+    // B tier: pleasant double ding
+    [523.25, 783.99].forEach((freq, i) => {
+      const o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = freq;
+      const g = AC.createGain(); const t = now + i * 0.14;
+      g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.36);
+    });
+
+  } else if (tier === 'tier-c') {
+    // C tier: neutral single ding with slight fall
+    const o = AC.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(523.25, now);
+    o.frequency.linearRampToValueAtTime(480, now + 0.22);
+    const g = AC.createGain();
+    g.gain.setValueAtTime(0.25, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+    o.connect(g); g.connect(AC.destination); o.start(now); o.stop(now + 0.36);
+
+  } else if (tier === 'tier-d') {
+    // D tier: descending filtered wah
+    const o = AC.createOscillator(); o.type = 'sawtooth';
+    o.frequency.setValueAtTime(300, now);
+    o.frequency.exponentialRampToValueAtTime(180, now + 0.3);
+    const filter = AC.createBiquadFilter(); filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(800, now);
+    filter.frequency.exponentialRampToValueAtTime(200, now + 0.3);
+    const g = AC.createGain();
+    g.gain.setValueAtTime(0.22, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+    o.connect(filter); filter.connect(g); g.connect(AC.destination);
+    o.start(now); o.stop(now + 0.35);
+
+  } else {
+    // F tier: sad descending trombone
+    [311.13, 277.18, 246.94, 220].forEach((freq, i) => {
+      const o = AC.createOscillator(); o.type = 'sawtooth'; o.frequency.value = freq;
+      const g = AC.createGain(); const t = now + i * 0.13;
+      g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.26);
+    });
+  }
+}
+
+/* ── Prizes ── */
+const prizes = [
+  {
+    name: "Old Boot", tier: "F Tier", tierClass: "tier-f", rate: 33,
+    svg: `<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" width="90" height="90">
+      <rect x="8" y="66" width="70" height="12" rx="6" fill="#5C4033"/>
+      <path d="M18 66 L18 30 Q18 18 30 18 L44 18 Q52 18 52 28 L52 44 L72 44 Q78 44 78 50 L78 66 Z" fill="#795548"/>
+      <ellipse cx="31" cy="18" rx="13" ry="5" fill="#6D4C41"/>
+      <path d="M22 28 Q24 22 31 20" stroke="#A1887F" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <rect x="38" y="28" width="14" height="16" rx="2" fill="#6D4C41"/>
+      <line x1="41" y1="32" x2="49" y2="32" stroke="#BCAAA4" stroke-width="1.5"/>
+      <line x1="41" y1="36" x2="49" y2="36" stroke="#BCAAA4" stroke-width="1.5"/>
+      <line x1="41" y1="40" x2="49" y2="40" stroke="#BCAAA4" stroke-width="1.5"/>
+    </svg>`
+  },
+  {
+    name: "Broken Toy", tier: "D Tier", tierClass: "tier-d", rate: 25,
+    svg: `<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" width="90" height="90">
+      <rect x="20" y="28" width="50" height="36" rx="6" fill="#EF9F27"/>
+      <rect x="28" y="34" width="34" height="20" rx="3" fill="#1A237E" opacity="0.85"/>
+      <polyline points="36,34 42,44 38,54" fill="none" stroke="#90CAF9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="30" cy="70" r="5" fill="#E65100"/>
+      <rect x="38" y="66" width="14" height="8" rx="2" fill="#BF360C"/>
+      <circle cx="60" cy="70" r="5" fill="#E65100"/>
+      <line x1="58" y1="28" x2="62" y2="14" stroke="#EF9F27" stroke-width="3" stroke-linecap="round"/>
+      <line x1="62" y1="14" x2="67" y2="18" stroke="#EF9F27" stroke-width="2" stroke-linecap="round"/>
+      <line x1="50" y1="36" x2="58" y2="52" stroke="#EF5350" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="58" y1="36" x2="50" y2="52" stroke="#EF5350" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    name: "Kit Kat", tier: "C Tier", tierClass: "tier-c", rate: 17,
+    svg: `<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" width="90" height="90">
+      <rect x="12" y="22" width="66" height="46" rx="5" fill="#C0392B"/>
+      <rect x="12" y="34" width="66" height="22" fill="white"/>
+      <text x="45" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#C0392B" font-family="sans-serif">KIT KAT</text>
+      <rect x="14" y="24" width="8" height="42" rx="2" fill="white" opacity="0.15"/>
+      <rect x="20" y="22" width="50" height="6" rx="3" fill="#A93226"/>
+      <line x1="30" y1="56" x2="30" y2="68" stroke="#A93226" stroke-width="1.5"/>
+      <line x1="60" y1="56" x2="60" y2="68" stroke="#A93226" stroke-width="1.5"/>
+    </svg>`
+  },
+  {
+    name: "Sour Patch Kids", tier: "B Tier", tierClass: "tier-b", rate: 14,
+    svg: `<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" width="90" height="90">
+      <path d="M22 72 L18 32 Q18 22 28 20 L62 20 Q72 22 72 32 L68 72 Z" fill="#E53935"/>
+      <path d="M26 72 L22 34 Q22 26 30 24" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.3"/>
+      <rect x="22" y="36" width="46" height="24" rx="3" fill="white" opacity="0.92"/>
+      <text x="45" y="47" text-anchor="middle" font-size="7" font-weight="700" fill="#E53935" font-family="sans-serif">SOUR PATCH</text>
+      <text x="45" y="57" text-anchor="middle" font-size="8" font-weight="700" fill="#43A047" font-family="sans-serif">KIDS</text>
+      <ellipse cx="34" cy="26" rx="4" ry="5" fill="#FDD835"/>
+      <ellipse cx="45" cy="24" rx="4" ry="5" fill="#43A047"/>
+      <ellipse cx="56" cy="26" rx="4" ry="5" fill="#E53935"/>
+      <circle cx="30" cy="68" r="2" fill="#FDD835" opacity="0.8"/>
+      <circle cx="45" cy="70" r="2" fill="#43A047" opacity="0.8"/>
+      <circle cx="60" cy="68" r="2" fill="#E91E63" opacity="0.8"/>
+    </svg>`
+  },
+  {
+    name: "Rare Gem", tier: "A Tier", tierClass: "tier-a", rate: 10,
+    svg: `<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" width="90" height="90">
+      <polygon points="45,14 70,34 70,58 45,76 20,58 20,34" fill="#7986CB"/>
+      <polygon points="45,14 70,34 45,40 20,34" fill="#9FA8DA"/>
+      <polygon points="45,40 70,58 45,76 20,58" fill="#5C6BC0"/>
+      <polygon points="20,34 45,40 20,58" fill="#7986CB" opacity="0.8"/>
+      <polygon points="70,34 45,40 70,58" fill="#3F51B5" opacity="0.8"/>
+      <polygon points="45,40 55,34 52,44" fill="white" opacity="0.35"/>
+      <line x1="45" y1="6" x2="45" y2="12" stroke="#E8EAF6" stroke-width="2" stroke-linecap="round"/>
+      <line x1="41" y1="8" x2="45" y2="12" stroke="#E8EAF6" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="49" y1="8" x2="45" y2="12" stroke="#E8EAF6" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="74" cy="28" r="2" fill="#E8EAF6" opacity="0.9"/>
+      <circle cx="16" cy="52" r="1.5" fill="#E8EAF6" opacity="0.7"/>
+      <circle cx="72" cy="62" r="1.5" fill="#E8EAF6" opacity="0.8"/>
+    </svg>`
+  },
+  {
+    name: "Unused Phone", tier: "S TIER", tierClass: "tier-s", rate: 1,
+    svg: `<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" width="90" height="90">
+      <rect x="25" y="8" width="40" height="74" rx="8" fill="#212121"/>
+      <rect x="28" y="16" width="34" height="56" rx="5" fill="#1565C0"/>
+      <rect x="28" y="16" width="34" height="56" rx="5" fill="#42A5F5" opacity="0.3"/>
+      <rect x="37" y="19" width="16" height="5" rx="2.5" fill="#212121"/>
+      <rect x="33" y="30" width="8" height="8" rx="2" fill="#EF5350"/>
+      <rect x="43" y="30" width="8" height="8" rx="2" fill="#66BB6A"/>
+      <rect x="53" y="30" width="8" height="8" rx="2" fill="#FFA726"/>
+      <rect x="33" y="41" width="8" height="8" rx="2" fill="#29B6F6"/>
+      <rect x="43" y="41" width="8" height="8" rx="2" fill="#AB47BC"/>
+      <rect x="53" y="41" width="8" height="8" rx="2" fill="#26C6DA"/>
+      <rect x="37" y="64" width="16" height="3" rx="1.5" fill="white" opacity="0.4"/>
+      <rect x="65" y="28" width="3" height="12" rx="1.5" fill="#424242"/>
+      <rect x="10" y="76" width="70" height="10" rx="3" fill="#ECEFF1"/>
+      <text x="45" y="84" text-anchor="middle" font-size="7" font-weight="500" fill="#546E7A" font-family="sans-serif">NEW · SEALED</text>
+      <path d="M30 18 Q36 22 32 34" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.25"/>
+    </svg>`
+  }
+];
+
+function weightedRandom() {
+  const total = prizes.reduce((sum, p) => sum + p.rate, 0);
+  let rand = Math.random() * total;
+  for (const prize of prizes) {
+    rand -= prize.rate;
+    if (rand <= 0) return prize;
+  }
+  return prizes[prizes.length - 1];
+}
+
+let opened = false;
+
+function crack() {
+  if (opened) return;
+  opened = true;
+  resumeAC();
+  playCrack();
+
+  const wrap = document.getElementById("eggWrap");
+  wrap.classList.add("shake");
+
+  setTimeout(() => {
+    wrap.classList.add("cracked");
+    wrap.style.cursor = "default";
+
+    const prize = weightedRandom();
+    setTimeout(() => playReveal(prize.tierClass), 100);
+
+    document.getElementById("prizeImgWrap").innerHTML = prize.svg;
+    document.getElementById("prizeName").textContent = prize.name;
+    const badge = document.getElementById("tierBadge");
+    badge.textContent = prize.tier;
+    badge.className = "tier-badge " + prize.tierClass;
+    document.getElementById("dropRate").textContent = "Drop rate: " + prize.rate + "%";
+    document.getElementById("prizeCard").classList.add("visible");
+  }, 400);
+}
+
+function reset() {
+  opened = false;
+  const wrap = document.getElementById("eggWrap");
+  wrap.classList.remove("cracked", "shake");
+  wrap.style.cursor = "pointer";
+  document.getElementById("prizeCard").classList.remove("visible");
+  document.getElementById("prizeImgWrap").innerHTML = "";
+}
+</script>
+</body>
+</html>
